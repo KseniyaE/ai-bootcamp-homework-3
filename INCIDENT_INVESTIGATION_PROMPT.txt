@@ -1,0 +1,68 @@
+## INCIDENT INVESTIGATION — USE MCP TOOLS
+
+An API smoke test has failed in the local AuthService application.
+
+### The Problem
+
+Tests that previously passed are now failing. Valid login attempts are being rejected with 401 status codes.
+
+**Failed Test Example:**
+- Test: test_login_with_valid_credentials_returns_200
+- Email: test@test.com
+- Password: password123
+- Expected: HTTP 200 with user data
+- Actual: HTTP 401 with error "Invalid email or password"
+
+### Your Investigation Task
+
+**MUST use these MCP tools available to you:**
+1. `get_container_logs` — to retrieve Docker container logs
+2. `execute_readonly_sql` — to inspect database state
+
+**Investigation Procedure:**
+
+**Step 1: Analyze the failure**
+- The user credentials are known to be valid
+- The database contains the test user
+- The endpoint correctly validated these credentials before
+- Something changed in the authentication logic
+
+**Step 2: Retrieve Docker logs**
+Call the MCP tool `get_container_logs`:
+- container_name: "auth-service"
+- tail: 100
+- Analyze the logs for:
+  - Any error messages during login attempts
+  - Exception stack traces
+  - What the application is doing when it rejects the valid password
+
+**Step 3: Inspect database**
+Call the MCP tool `execute_readonly_sql`:
+- Query: SELECT id, email, password_hash, status FROM users WHERE email = 'test@test.com'
+- Verify:
+  - User exists
+  - User is active (not blocked)
+  - User account is healthy
+
+**Step 4: Identify root cause**
+After reviewing the logs and database:
+- What is the exact reason the valid password is being rejected?
+- Is it a password verification bug?
+- Is it a database issue?
+- Is it a status check issue?
+- Is it something else?
+
+**Step 5: Provide diagnosis**
+Create a report with:
+- What you found in the logs
+- What the database showed
+- Your root cause conclusion
+- Why the valid password is being rejected
+
+### IMPORTANT
+
+Do NOT modify the application or database.
+Do NOT run other tests.
+Just investigate using the MCP tools and provide your findings.
+
+The application logs are JSON format and contain detailed event information.

@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Library/Developer/CommandLineTools/usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/kseniyaegorova/Desktop/Claude/ai-bootcamp-2
+plugins: anyio-4.12.1
+collecting ... collected 28 items
+
+homework-3/tests/test_auth.py::TestHealthEndpoint::test_health_endpoint_returns_200 PASSED [  3%]
+homework-3/tests/test_auth.py::TestHealthEndpoint::test_health_endpoint_has_timestamp PASSED [  7%]
+homework-3/tests/test_auth.py::TestLoginSuccessful::test_login_with_valid_credentials_returns_200 PASSED [ 10%]
+homework-3/tests/test_auth.py::TestLoginSuccessful::test_login_response_contains_user_data PASSED [ 14%]
+homework-3/tests/test_auth.py::TestLoginSuccessful::test_login_user_id_is_not_empty PASSED [ 17%]
+homework-3/tests/test_auth.py::TestLoginSuccessful::test_login_with_admin_credentials PASSED [ 21%]
+homework-3/tests/test_auth.py::TestLoginInvalidPassword::test_login_with_invalid_password_returns_401 PASSED [ 25%]
+homework-3/tests/test_auth.py::TestLoginInvalidPassword::test_login_invalid_password_returns_error_message PASSED [ 28%]
+homework-3/tests/test_auth.py::TestLoginInvalidPassword::test_login_invalid_password_no_token_issued PASSED [ 32%]
+homework-3/tests/test_auth.py::TestLoginNonexistentUser::test_login_nonexistent_user_returns_401 PASSED [ 35%]
+homework-3/tests/test_auth.py::TestLoginNonexistentUser::test_login_nonexistent_user_returns_generic_error PASSED [ 39%]
+homework-3/tests/test_auth.py::TestLoginNonexistentUser::test_login_nonexistent_user_no_auth_data PASSED [ 42%]
+homework-3/tests/test_auth.py::TestLoginMissingFields::test_login_missing_password_returns_400 PASSED [ 46%]
+homework-3/tests/test_auth.py::TestLoginMissingFields::test_login_missing_email_returns_400 PASSED [ 50%]
+homework-3/tests/test_auth.py::TestLoginMissingFields::test_login_both_fields_missing_returns_400 PASSED [ 53%]
+homework-3/tests/test_auth.py::TestLoginMissingFields::test_login_missing_fields_error_message PASSED [ 57%]
+homework-3/tests/test_auth.py::TestLoginBlockedUser::test_login_blocked_user_returns_403 PASSED [ 60%]
+homework-3/tests/test_auth.py::TestLoginBlockedUser::test_login_blocked_user_specific_error PASSED [ 64%]
+homework-3/tests/test_auth.py::TestLoginInvalidData::test_login_with_empty_email PASSED [ 67%]
+homework-3/tests/test_auth.py::TestLoginInvalidData::test_login_with_empty_password PASSED [ 71%]
+homework-3/tests/test_auth.py::TestLoginInvalidData::test_login_with_null_email PASSED [ 75%]
+homework-3/tests/test_auth.py::TestLoginInvalidData::test_login_with_null_password PASSED [ 78%]
+homework-3/tests/test_auth.py::TestLoginInvalidData::test_login_with_integer_email PASSED [ 82%]
+homework-3/tests/test_auth.py::TestHTTPMethodValidation::test_login_get_method_not_supported PASSED [ 85%]
+homework-3/tests/test_auth.py::TestHTTPMethodValidation::test_login_put_method_not_supported PASSED [ 89%]
+homework-3/tests/test_auth.py::TestHTTPMethodValidation::test_login_delete_method_not_supported PASSED [ 92%]
+homework-3/tests/test_auth.py::TestContentTypeHandling::test_login_post_with_correct_content_type PASSED [ 96%]
+homework-3/tests/test_auth.py::TestContentTypeHandling::test_login_post_without_explicit_content_type PASSED [100%]
+
+=============================== warnings summary ===============================
+../../../Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35
+  /Users/kseniyaegorova/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 28 passed, 1 warning in 0.15s =========================
